@@ -34,14 +34,15 @@ public class LoginPage {
         enterPassword(password);
         clickLogin();
     }
+    
 
     // =========================
     // Validation Methods
     // =========================
 
-    public String getErrorMessage() {
-        return driver.findElement(lblErrorMessage).getText();
-    }
+   public String getErrorMessage() {
+    return driver.findElement(By.cssSelector("h3[data-test='error']")).getText();
+}
 
     public String getCurrentUrl() {
         return driver.getCurrentUrl();
