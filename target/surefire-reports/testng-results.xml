@@ -1,25 +1,396 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="15" passed="15" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-07-17T17:17:20 IST" name="Surefire suite" finished-at="2026-07-17T17:17:27 IST" duration-ms="6899">
+  <suite started-at="2026-09-30T19:11:34 IST" name="SauceDemo Automation Suite" finished-at="2026-09-30T19:11:57 IST" duration-ms="23202">
     <groups>
     </groups>
-    <test started-at="2026-07-17T17:17:20 IST" name="Surefire test" finished-at="2026-07-17T17:17:27 IST" duration-ms="6899">
+    <test started-at="2026-09-30T19:11:34 IST" name="SauceDemo End-to-End Tests" finished-at="2026-09-30T19:11:57 IST" duration-ms="23202">
       <class name="tests.LoginTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4b0b0854]" started-at="2026-07-17T17:17:20 IST" name="setUp" finished-at="2026-07-17T17:17:27 IST" duration-ms="6386" status="PASS">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:34 IST" name="setUp" finished-at="2026-09-30T19:11:36 IST" duration-ms="1982" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyValidLogin()[pri:0, instance:tests.LoginTest@4b0b0854]" started-at="2026-07-17T17:17:27 IST" name="verifyValidLogin" finished-at="2026-07-17T17:17:27 IST" duration-ms="305" status="PASS">
+        <test-method signature="verifyInvalidLoginCredentials(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:36 IST" name="verifyInvalidLoginCredentials" description="TC01 and TC02: invalid credential combinations" data-provider="invalidLoginData" finished-at="2026-09-30T19:11:36 IST" duration-ms="194" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[standard_user]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[wrong_password]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Username and password do not match any user in this service]]>
+              </value>
+            </param>
+          </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyValidLogin -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4b0b0854]" started-at="2026-07-17T17:17:27 IST" name="tearDown" finished-at="2026-07-17T17:17:27 IST" duration-ms="184" status="PASS">
+        </test-method> <!-- verifyInvalidLoginCredentials -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:36 IST" name="tearDown" finished-at="2026-09-30T19:11:36 IST" duration-ms="82" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyInvalidLoginCredentials status=SUCCESS method=LoginTest.verifyInvalidLoginCredentials(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.LoginTest@3fed2870] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:36 IST" name="setUp" finished-at="2026-09-30T19:11:37 IST" duration-ms="647" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyInvalidLoginCredentials(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:37 IST" name="verifyInvalidLoginCredentials" description="TC01 and TC02: invalid credential combinations" data-provider="invalidLoginData" finished-at="2026-09-30T19:11:37 IST" duration-ms="173" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC02]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[invalid_user]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[secret_sauce]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Username and password do not match any user in this service]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyInvalidLoginCredentials -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:37 IST" name="tearDown" finished-at="2026-09-30T19:11:37 IST" duration-ms="81" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyInvalidLoginCredentials status=SUCCESS method=LoginTest.verifyInvalidLoginCredentials(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.LoginTest@3fed2870] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:37 IST" name="setUp" finished-at="2026-09-30T19:11:38 IST" duration-ms="748" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyValidLoginAndLogout()[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:38 IST" name="verifyValidLoginAndLogout" description="TC03: successful login and logout" finished-at="2026-09-30T19:11:39 IST" duration-ms="735" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyValidLoginAndLogout -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.LoginTest@3fed2870]" started-at="2026-09-30T19:11:39 IST" name="tearDown" finished-at="2026-09-30T19:11:39 IST" duration-ms="82" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyValidLoginAndLogout status=SUCCESS method=LoginTest.verifyValidLoginAndLogout()[pri:0, instance:tests.LoginTest@3fed2870] output={null}]]]>
+              </value>
+            </param>
+          </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
       </class> <!-- tests.LoginTest -->
-    </test> <!-- Surefire test -->
-  </suite> <!-- Surefire suite -->
+      <class name="tests.CartTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:47 IST" name="setUp" finished-at="2026-09-30T19:11:49 IST" duration-ms="2052" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:49 IST" name="login" finished-at="2026-09-30T19:11:49 IST" duration-ms="156" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyCartNavigationAndSelectedProduct()[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:49 IST" name="verifyCartNavigationAndSelectedProduct" description="TC11: cart page shows the selected product" finished-at="2026-09-30T19:11:49 IST" duration-ms="49" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyCartNavigationAndSelectedProduct -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:49 IST" name="tearDown" finished-at="2026-09-30T19:11:49 IST" duration-ms="76" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyCartNavigationAndSelectedProduct status=SUCCESS method=CartTest.verifyCartNavigationAndSelectedProduct()[pri:0, instance:tests.CartTest@65a15628] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:49 IST" name="setUp" finished-at="2026-09-30T19:11:50 IST" duration-ms="1234" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:50 IST" name="login" finished-at="2026-09-30T19:11:51 IST" duration-ms="152" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyContinueShopping()[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:51 IST" name="verifyContinueShopping" description="TC12: continue shopping returns to products" finished-at="2026-09-30T19:11:51 IST" duration-ms="57" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyContinueShopping -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.CartTest@65a15628]" started-at="2026-09-30T19:11:51 IST" name="tearDown" finished-at="2026-09-30T19:11:51 IST" duration-ms="80" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyContinueShopping status=SUCCESS method=CartTest.verifyContinueShopping()[pri:0, instance:tests.CartTest@65a15628] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.CartTest -->
+      <class name="tests.ProductTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:39 IST" name="setUp" finished-at="2026-09-30T19:11:40 IST" duration-ms="664" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:40 IST" name="login" finished-at="2026-09-30T19:11:40 IST" duration-ms="176" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyAddingMultipleProductsToCart()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:40 IST" name="verifyAddingMultipleProductsToCart" description="TC06: add multiple products to cart" finished-at="2026-09-30T19:11:40 IST" duration-ms="46" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyAddingMultipleProductsToCart -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:40 IST" name="tearDown" finished-at="2026-09-30T19:11:40 IST" duration-ms="81" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyAddingMultipleProductsToCart status=SUCCESS method=ProductTest.verifyAddingMultipleProductsToCart()[pri:0, instance:tests.ProductTest@1b84f475] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:40 IST" name="setUp" finished-at="2026-09-30T19:11:41 IST" duration-ms="616" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:41 IST" name="login" finished-at="2026-09-30T19:11:41 IST" duration-ms="154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyAddingSingleProductToCart()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:41 IST" name="verifyAddingSingleProductToCart" description="TC05: add one product to cart" finished-at="2026-09-30T19:11:41 IST" duration-ms="28" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyAddingSingleProductToCart -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:41 IST" name="tearDown" finished-at="2026-09-30T19:11:41 IST" duration-ms="78" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyAddingSingleProductToCart status=SUCCESS method=ProductTest.verifyAddingSingleProductToCart()[pri:0, instance:tests.ProductTest@1b84f475] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:41 IST" name="setUp" finished-at="2026-09-30T19:11:41 IST" duration-ms="626" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:41 IST" name="login" finished-at="2026-09-30T19:11:42 IST" duration-ms="160" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyProductDetailsDisplayedCorrectly()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:42 IST" name="verifyProductDetailsDisplayedCorrectly" description="TC08: verify selected product details" finished-at="2026-09-30T19:11:42 IST" duration-ms="45" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProductDetailsDisplayedCorrectly -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:42 IST" name="tearDown" finished-at="2026-09-30T19:11:42 IST" duration-ms="78" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyProductDetailsDisplayedCorrectly status=SUCCESS method=ProductTest.verifyProductDetailsDisplayedCorrectly()[pri:0, instance:tests.ProductTest@1b84f475] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:42 IST" name="setUp" finished-at="2026-09-30T19:11:42 IST" duration-ms="713" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:42 IST" name="login" finished-at="2026-09-30T19:11:43 IST" duration-ms="154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyProductListIsDisplayedAfterLogin()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:43 IST" name="verifyProductListIsDisplayedAfterLogin" description="TC04: product list is displayed after login" finished-at="2026-09-30T19:11:43 IST" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProductListIsDisplayedAfterLogin -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:43 IST" name="tearDown" finished-at="2026-09-30T19:11:43 IST" duration-ms="80" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyProductListIsDisplayedAfterLogin status=SUCCESS method=ProductTest.verifyProductListIsDisplayedAfterLogin()[pri:0, instance:tests.ProductTest@1b84f475] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:43 IST" name="setUp" finished-at="2026-09-30T19:11:44 IST" duration-ms="917" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:44 IST" name="login" finished-at="2026-09-30T19:11:44 IST" duration-ms="153" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyRemovingProductFromProductsPage()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:44 IST" name="verifyRemovingProductFromProductsPage" description="TC07: remove a product from the products page" finished-at="2026-09-30T19:11:44 IST" duration-ms="574" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyRemovingProductFromProductsPage -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:44 IST" name="tearDown" finished-at="2026-09-30T19:11:44 IST" duration-ms="81" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyRemovingProductFromProductsPage status=SUCCESS method=ProductTest.verifyRemovingProductFromProductsPage()[pri:0, instance:tests.ProductTest@1b84f475] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:44 IST" name="setUp" finished-at="2026-09-30T19:11:45 IST" duration-ms="853" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:45 IST" name="login" finished-at="2026-09-30T19:11:45 IST" duration-ms="154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifySortingAZ()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:45 IST" name="verifySortingAZ" description="TC09: sort products by name A-Z" finished-at="2026-09-30T19:11:45 IST" duration-ms="39" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySortingAZ -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:45 IST" name="tearDown" finished-at="2026-09-30T19:11:46 IST" duration-ms="81" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifySortingAZ status=SUCCESS method=ProductTest.verifySortingAZ()[pri:0, instance:tests.ProductTest@1b84f475] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:46 IST" name="setUp" finished-at="2026-09-30T19:11:47 IST" duration-ms="1112" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:47 IST" name="login" finished-at="2026-09-30T19:11:47 IST" duration-ms="145" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifySortingPriceLowToHigh()[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:47 IST" name="verifySortingPriceLowToHigh" description="TC10: sort products by price low-to-high" finished-at="2026-09-30T19:11:47 IST" duration-ms="55" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySortingPriceLowToHigh -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.ProductTest@1b84f475]" started-at="2026-09-30T19:11:47 IST" name="tearDown" finished-at="2026-09-30T19:11:47 IST" duration-ms="81" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifySortingPriceLowToHigh status=SUCCESS method=ProductTest.verifySortingPriceLowToHigh()[pri:0, instance:tests.ProductTest@1b84f475] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.ProductTest -->
+      <class name="tests.CheckoutTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:51 IST" name="setUp" finished-at="2026-09-30T19:11:54 IST" duration-ms="3577" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:54 IST" name="login" finished-at="2026-09-30T19:11:54 IST" duration-ms="154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyCheckoutWithEmptyMandatoryFields()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:54 IST" name="verifyCheckoutWithEmptyMandatoryFields" description="TC14: checkout rejects empty mandatory fields" finished-at="2026-09-30T19:11:55 IST" duration-ms="68" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyCheckoutWithEmptyMandatoryFields -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:55 IST" name="tearDown" finished-at="2026-09-30T19:11:55 IST" duration-ms="84" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyCheckoutWithEmptyMandatoryFields status=SUCCESS method=CheckoutTest.verifyCheckoutWithEmptyMandatoryFields()[pri:0, instance:tests.CheckoutTest@2e6a5539] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:55 IST" name="setUp" finished-at="2026-09-30T19:11:56 IST" duration-ms="932" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:56 IST" name="login" finished-at="2026-09-30T19:11:56 IST" duration-ms="157" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifyOrderSummaryDetails()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:56 IST" name="verifyOrderSummaryDetails" description="TC15: order summary item and totals are accurate" finished-at="2026-09-30T19:11:56 IST" duration-ms="171" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyOrderSummaryDetails -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:56 IST" name="tearDown" finished-at="2026-09-30T19:11:56 IST" duration-ms="76" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyOrderSummaryDetails status=SUCCESS method=CheckoutTest.verifyOrderSummaryDetails()[pri:0, instance:tests.CheckoutTest@2e6a5539] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:56 IST" name="setUp" finished-at="2026-09-30T19:11:57 IST" duration-ms="877" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="login()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:57 IST" name="login" finished-at="2026-09-30T19:11:57 IST" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="verifySuccessfulCheckout()[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:57 IST" name="verifySuccessfulCheckout" description="TC13: complete checkout successfully" finished-at="2026-09-30T19:11:57 IST" duration-ms="154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySuccessfulCheckout -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.CheckoutTest@2e6a5539]" started-at="2026-09-30T19:11:57 IST" name="tearDown" finished-at="2026-09-30T19:11:57 IST" duration-ms="81" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifySuccessfulCheckout status=SUCCESS method=CheckoutTest.verifySuccessfulCheckout()[pri:0, instance:tests.CheckoutTest@2e6a5539] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.CheckoutTest -->
+    </test> <!-- SauceDemo End-to-End Tests -->
+  </suite> <!-- SauceDemo Automation Suite -->
 </testng-results>

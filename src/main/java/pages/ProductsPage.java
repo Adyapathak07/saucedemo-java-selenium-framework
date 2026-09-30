@@ -1,6 +1,5 @@
 package pages;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,10 +7,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import utils.WaitUtils;
 
 public class ProductsPage {
+    private static final Logger logger = LoggerFactory.getLogger(ProductsPage.class);
 
-    private WebDriver driver;
+    private final WebDriver driver;
 
     public ProductsPage(WebDriver driver) {
         this.driver = driver;
@@ -36,40 +40,37 @@ public class ProductsPage {
     // =========================
     // Page Verification
     public boolean isProductsPageDisplayed() {
-        return driver.findElement(pageTitle).isDisplayed();
+        return "Products".equals(WaitUtils.visible(driver, pageTitle).getText());
     }
 
     public int getProductCount() {
-        return driver.findElements(inventoryItems).size();
+        int count = driver.findElements(inventoryItems).size();
+        logger.info("The products page has {} items available", count);
+        return count;
     }
 
     // Cart Actions
   
     public void addProductToCart(String productName) {
-
-    By addButton = By.xpath(
-            "//button[@id='add-to-cart-sauce-labs-backpack']");
-
-    driver.findElement(addButton).click();
+        WebElement card = productCard(productName);
+        WebElement addButton = card.findElement(By.cssSelector("button[id^='add-to-cart-']"));
+        WaitUtils.click(driver, addButton);
+        WaitUtils.visible(driver, cartBadge);
+        logger.info("Added '{}' to the cart", productName);
     }
 
     public void removeProductFromCart(String productName) {
-
-    By removeButton = By.xpath(
-            "//button[@id='remove-sauce-labs-backpack']");
-
-    driver.findElement(removeButton).click();
+        WebElement card = productCard(productName);
+        WebElement removeButton = card.findElement(By.cssSelector("button[id^='remove-']"));
+        WaitUtils.click(driver, removeButton);
+        card.findElement(By.cssSelector("button[id^='add-to-cart-']"));
+        logger.info("Removed '{}' from the cart", productName);
     }
 
     public int getCartBadgeCount() {
 
-    List<WebElement> badge = driver.findElements(cartBadge);
-
-    if (badge.isEmpty()) {
-        return 0;
-    }
-
-    return Integer.parseInt(badge.get(0).getText());
+        List<WebElement> badge = driver.findElements(cartBadge);
+        return badge.isEmpty() ? 0 : Integer.parseInt(badge.get(0).getText());
     }
     // Product Details
     
@@ -100,9 +101,27 @@ public class ProductsPage {
 
     // Sorting
     public void sortProducts(String visibleText) {
-
-        Select select = new Select(driver.findElement(sortDropdown));
-
-        select.selectByVisibleText(visibleText);
+        new Select(WaitUtils.visible(driver, sortDropdown)).selectByVisibleText(visibleText);
+        logger.info("Sorted the product list using '{}'", visibleText);
     }
+
+    public void openProductDetails(String productName) {
+        WebElement card = productCard(productName);
+        WaitUtils.click(driver, card.findElement(By.className("inventory_item_name")));
+        WaitUtils.urlContains(driver, "inventory-item.html");
+        logger.info("Opened the details page for '{}'", productName);
+    }
+
+    public void openCart() {
+        WaitUtils.click(driver, By.cssSelector("[data-test='shopping-cart-link']"));
+        WaitUtils.urlContains(driver, "cart.html");
+        logger.info("Opened the shopping cart");
+    }
+
+    private WebElement productCard(String productName) {
+        By card = By.xpath("//div[contains(@class,'inventory_item')][.//div[normalize-space()='"
+                + productName + "']]");
+        return WaitUtils.visible(driver, card);
+    }
+
 }

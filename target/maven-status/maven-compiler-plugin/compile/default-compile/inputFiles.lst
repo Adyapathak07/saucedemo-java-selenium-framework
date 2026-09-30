@@ -1,3 +1,10 @@
-C:\sauce-demo\src\main\java\base\BaseTest.java
-C:\sauce-demo\src\main\java\pages\LoginPage.java
-C:\sauce-demo\src\main\java\utils\CsvUtil.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/base/BaseTest.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/pages/CartPage.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/pages/CheckoutPage.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/pages/LoginPage.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/pages/NavigationMenu.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/pages/ProductDetailsPage.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/pages/ProductsPage.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/utils/ExcelUtil.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/utils/ScreenshotUtil.java
+/Users/adyapathak/saucedemo-java-selenium-framework/src/main/java/utils/WaitUtils.java

@@ -10,122 +10,72 @@ import org.testng.annotations.Test;
 
 import base.BaseTest;
 import pages.LoginPage;
+import pages.ProductDetailsPage;
 import pages.ProductsPage;
 
 public class ProductTest extends BaseTest {
-
-    private LoginPage loginPage;
     private ProductsPage productsPage;
 
     @BeforeMethod
     public void login() {
-
-        loginPage = new LoginPage(driver);
+        new LoginPage(driver).login("standard_user", "secret_sauce");
         productsPage = new ProductsPage(driver);
-
-        loginPage.login("standard_user", "secret_sauce");
     }
 
-    // TC05
-    @Test(priority = 1)
+    @Test(description = "TC04: product list is displayed after login")
     public void verifyProductListIsDisplayedAfterLogin() {
-
-        Assert.assertTrue(productsPage.isProductsPageDisplayed(),
-                "Products page is not displayed.");
-
-        Assert.assertTrue(productsPage.getProductCount() > 0,
-                "No products are displayed.");
+        Assert.assertTrue(productsPage.isProductsPageDisplayed(), "Products page is not displayed.");
+        Assert.assertTrue(productsPage.getProductCount() > 0, "No products are displayed.");
     }
 
-    // TC06
-    @Test(priority = 2)
+    @Test(description = "TC05: add one product to cart")
     public void verifyAddingSingleProductToCart() {
-
         productsPage.addProductToCart("Sauce Labs Backpack");
-
-        Assert.assertEquals(productsPage.getCartBadgeCount(), 1,
-                "Cart badge count should be 1.");
+        Assert.assertEquals(productsPage.getCartBadgeCount(), 1, "Cart badge count should be 1.");
     }
 
-    // TC07
-    @Test(priority = 3)
+    @Test(description = "TC06: add multiple products to cart")
     public void verifyAddingMultipleProductsToCart() {
-
         productsPage.addProductToCart("Sauce Labs Backpack");
         productsPage.addProductToCart("Sauce Labs Bike Light");
-
-        Assert.assertEquals(productsPage.getCartBadgeCount(), 2,
-                "Cart badge count should be 2.");
+        Assert.assertEquals(productsPage.getCartBadgeCount(), 2, "Cart badge count should be 2.");
     }
 
-    // TC08
-    @Test(priority = 4)
+    @Test(description = "TC07: remove a product from the products page")
     public void verifyRemovingProductFromProductsPage() {
-
         productsPage.addProductToCart("Sauce Labs Backpack");
-
         Assert.assertEquals(productsPage.getCartBadgeCount(), 1);
 
         productsPage.removeProductFromCart("Sauce Labs Backpack");
-
         Assert.assertEquals(productsPage.getCartBadgeCount(), 0,
                 "Cart badge should disappear after removing the product.");
     }
 
-    // TC09
-    @Test(priority = 5)
+    @Test(description = "TC08: verify selected product details")
     public void verifyProductDetailsDisplayedCorrectly() {
+        productsPage.openProductDetails("Sauce Labs Backpack");
+        ProductDetailsPage detailsPage = new ProductDetailsPage(driver);
 
-        List<String> productNames = productsPage.getDisplayedProductNames();
-        List<Double> productPrices = productsPage.getDisplayedProductPrices();
-
-        Assert.assertFalse(productNames.isEmpty(),
-                "Product names are not displayed.");
-
-        Assert.assertFalse(productPrices.isEmpty(),
-                "Product prices are not displayed.");
-
-        for (String name : productNames) {
-            Assert.assertFalse(name.trim().isEmpty(),
-                    "Product name is empty.");
-        }
-
-        for (Double price : productPrices) {
-            Assert.assertTrue(price > 0,
-                    "Invalid product price.");
-        }
+        Assert.assertEquals(detailsPage.getName(), "Sauce Labs Backpack");
+        Assert.assertFalse(detailsPage.getDescription().trim().isEmpty(), "Product description should be present.");
+        Assert.assertEquals(detailsPage.getPrice(), 29.99, 0.001, "Backpack price should match the catalog.");
     }
 
-    // TC10
-    @Test(priority = 6)
+    @Test(description = "TC09: sort products by name A-Z")
     public void verifySortingAZ() {
-
         productsPage.sortProducts("Name (A to Z)");
-
-        List<String> actualList = productsPage.getDisplayedProductNames();
-
-        List<String> expectedList = new ArrayList<>(actualList);
-
-        Collections.sort(expectedList);
-
-        Assert.assertEquals(actualList, expectedList,
-                "Products are not sorted A-Z.");
+        List<String> actual = productsPage.getDisplayedProductNames();
+        List<String> expected = new ArrayList<>(actual);
+        Collections.sort(expected);
+        Assert.assertEquals(actual, expected, "Products are not sorted A-Z.");
     }
 
-    // TC11
-    @Test(priority = 7)
+    @Test(description = "TC10: sort products by price low-to-high")
     public void verifySortingPriceLowToHigh() {
-
         productsPage.sortProducts("Price (low to high)");
-
-        List<Double> actualPrices = productsPage.getDisplayedProductPrices();
-
-        List<Double> expectedPrices = new ArrayList<>(actualPrices);
-
-        Collections.sort(expectedPrices);
-
-        Assert.assertEquals(actualPrices, expectedPrices,
-                "Products are not sorted by price.");
+        List<Double> actual = productsPage.getDisplayedProductPrices();
+        List<Double> expected = new ArrayList<>(actual);
+        Collections.sort(expected);
+        Assert.assertEquals(actual, expected, "Products are not sorted by price.");
     }
-    
 }

@@ -1,2 +1,10 @@
-base\BaseTest.class
-pages\LoginPage.class
+pages/CartPage.class
+pages/CheckoutPage.class
+utils/ScreenshotUtil.class
+utils/WaitUtils.class
+utils/ExcelUtil.class
+pages/ProductsPage.class
+pages/LoginPage.class
+pages/NavigationMenu.class
+base/BaseTest.class
+pages/ProductDetailsPage.class
